@@ -23,6 +23,10 @@ const HotelSchema = new Schema({
         type: String,
         required: true
     },
+    title: {
+        type: String,
+        required: true
+    },
     photos: {
         type: [String],
     },
@@ -38,7 +42,7 @@ const HotelSchema = new Schema({
     rooms: {
         type: [String],
     },
-    cheapestPrice
+    cheapestPrice: {
         type: Number,
         required: true
     },
@@ -46,7 +50,7 @@ const HotelSchema = new Schema({
         type: Boolean,
         default: false
     },
-});
+},{ timestamps: true});
 
 
 export default mongoose.model("Hotel", HotelSchema);
