@@ -1,5 +1,5 @@
-const users = (req, res) => {
-    res.json({message: 'server is working'})
-}
 
-export default users
+
+export const register = async(req:Request, res:Response) => {
+    
+}

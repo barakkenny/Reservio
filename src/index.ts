@@ -18,6 +18,7 @@ app.use('/api/users', usersRoutes);
 app.use('/api/rooms', roomsRoutes);
 
 
+
 async function server(){
     const PORT = process.env.PORT
     await connectDB(process.env.MONGO_URI!)

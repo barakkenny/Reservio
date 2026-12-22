@@ -1,8 +1,7 @@
-import mongoose from 'mongoose';
+import mongoose,{Schema } from 'mongoose';
+import type { IHotel } from '../types/interface.js'
 
-const {Schema} = mongoose;
-
-const HotelSchema = new Schema({
+const HotelSchema = new Schema<IHotel>({
     name: {
         type: String,
         required: true,
@@ -53,4 +52,4 @@ const HotelSchema = new Schema({
 },{ timestamps: true});
 
 
-export default mongoose.model("Hotel", HotelSchema);
+export default mongoose.model<IHotel>("Hotel", HotelSchema);

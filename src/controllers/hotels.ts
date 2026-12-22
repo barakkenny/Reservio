@@ -85,6 +85,21 @@ export const updateHotel = async (req:Request, res:Response) =>{
     }
 }
 
+export const deleteHotel = async (req:Request, res:Response) =>{
+    try{
+        const { id } = req.params;
+        const deletedHotel = await Hotel.findByIdAndDelete(id, {$set: req.body}, {returnDocument: 'after', runValidators: true});
+        return res.status(200).json({
+            success: true,
+            message: "Successfully deleted",
+            data: deletedHotel
+        })
+    }catch(err){
+        return res.status(500).json({
+            success: false,
+            message: "Unable to delete hotel",
+            err
+        })
+    }
+}
 
-
-export default hotels
