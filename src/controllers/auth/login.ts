@@ -5,7 +5,7 @@ import User from '../../models/user.js';
 
 async function login(req: Request, res: Response) {
    try{
-        const { email, password } = req.body;
+        const { email, password, isAdmin } = req.body;
         if(!email || !password){
             return res.status(400).json({
                 success: false,
@@ -40,7 +40,8 @@ async function login(req: Request, res: Response) {
         }
 
         const token = jwt.sign({
-            userId: existingUser._id.toString() 
+            userId: existingUser._id.toString() ,
+            isAdmin: existingUser.isAdmin,
          },
             JWT_SECRET,
             { expiresIn: '1d' }
@@ -54,6 +55,7 @@ async function login(req: Request, res: Response) {
                     id: existingUser._id,
                     username: existingUser.username,
                     email: existingUser.email,
+                    isAdmin: existingUser.isAdmin
                 },
                 token
             }

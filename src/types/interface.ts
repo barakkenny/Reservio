@@ -1,5 +1,10 @@
 import { Document } from 'mongoose';
 
+export interface JwtPayload {
+    userId: string;
+    isAdmin: boolean;
+}
+
 export interface IHotel extends Document {
     name: string;
     type: string;

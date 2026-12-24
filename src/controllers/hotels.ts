@@ -11,10 +11,12 @@ export const hotels = async (req: Request, res: Response) => {
         return res.status(201).json({
         success: true,
         message: "Hotel created successfully",
-        data: savedHotel
+        data: savedHotel,
        })
     }catch(err){
        return res.status(500).json({
+            success: false,
+            message: "Failed to create hotel",
             err
         })
     }

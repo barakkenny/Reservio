@@ -9,7 +9,7 @@ async function connectDB(connection: string) {
         if (error instanceof Error) {
             console.log("Database connection failed:", error.message);
         }
-        process.exit(1)
+        process.exit(1);
     }
     
 }
