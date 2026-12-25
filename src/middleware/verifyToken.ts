@@ -25,7 +25,7 @@ export const verifyToken = (
             throw new Error('JWT_SECRET is not defined');
         }
 
-        // Verify token
+
         const decoded = jwt.verify(token, JWT_SECRET) as JwtPayload;
 
         if(!decoded){
@@ -45,3 +45,4 @@ export const verifyToken = (
         });
     }
 };
+
